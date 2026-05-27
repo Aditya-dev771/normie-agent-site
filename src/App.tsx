@@ -199,6 +199,7 @@ function Header({
 
         <button
           onClick={() => setMode("detail")}
+
           className={`border px-4 py-2 font-mono text-xs uppercase tracking-[0.22em] ${
             mode === "detail"
               ? "border-[#505050] bg-[#505050] text-white"
@@ -209,7 +210,18 @@ function Header({
         >
           Identity
         </button>
-
+        <a
+  href="https://normiepunk.xyz/evolve"
+  target="_blank"
+  rel="noreferrer"
+  className={`border px-4 py-2 font-mono text-xs uppercase tracking-[0.22em] ${
+    isDark
+      ? "border-[#414141] text-[#aaa] hover:bg-[#1d1d1d]"
+      : "border-[#aaa] text-[#555] hover:bg-[#d8d8d4]"
+  }`}
+>
+  Evolve
+</a>
         <button
           onClick={() => setTheme(theme === "light" ? "dark" : "light")}
           aria-label="Toggle theme"
