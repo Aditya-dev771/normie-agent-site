@@ -211,7 +211,7 @@ function Header({
           Identity
         </button>
         <a
-  href="https://normiepunk.xyz/evolve"
+  href="https://evolve.normiepunk.xyz/"
   target="_blank"
   rel="noreferrer"
   className={`border px-4 py-2 font-mono text-xs uppercase tracking-[0.22em] ${
