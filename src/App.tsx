@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import PersonalityChecker from "./components/PersonalityChecker";
+import PunkChat from "./components/PunkChat";
+import BurnLeaderboard from "./components/BurnLeaderboard";
 
 const REGISTRY_ADDRESS = "0x84880F3502A366845dB21D543B1A831dabe14707";
 const NORMIE_PUNK_ADDRESS = "0xDeFf04cC85d9cFE5b4b9DbCE03129491D93f213c";
@@ -125,7 +128,7 @@ function buildAgent(tokenId: number, metadata: AgentMetadata | null, metadataUrl
 }
 
 export default function App() {
-  const [mode, setMode] = useState<"grid" | "detail">("detail");
+  const [mode, setMode] = useState<"grid" | "detail" | "chat">("detail");
   const [input, setInput] = useState("40");
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
@@ -142,16 +145,26 @@ export default function App() {
         <TopLookup input={input} setInput={setInput} isDark={isDark} />
 
         {mode === "grid" ? (
-          <AgentGrid
-            isDark={isDark}
-            onSelect={(id) => {
-              setInput(String(id));
-              setMode("detail");
-            }}
-          />
-        ) : (
-          <AgentDetail agent={agent} loading={loading} isDark={isDark} />
-        )}
+  <AgentGrid
+    isDark={isDark}
+    onSelect={(id) => {
+      setInput(String(id));
+      setMode("detail");
+    }}
+  />
+) : mode === "chat" ? (
+  <PunkChat tokenId={tokenId} isDark={isDark} />
+) : mode === "leaderboard" ? (
+  <BurnLeaderboard isDark={isDark} />
+) : (
+  <>
+    <AgentDetail agent={agent} loading={loading} isDark={isDark} />
+
+    <div className="mt-6">
+      <PersonalityChecker tokenId={tokenId} isDark={isDark} />
+    </div>
+  </>
+)}
       </div>
 
       <SocialDock isDark={isDark} />
@@ -166,8 +179,8 @@ function Header({
   setTheme,
   isDark,
 }: {
-  mode: "grid" | "detail";
-  setMode: (mode: "grid" | "detail") => void;
+  mode: "grid" | "detail" | "chat" | "leaderboard";
+setMode: (mode: "grid" | "detail" | "chat" | "leaderboard") => void;
   theme: "light" | "dark";
   setTheme: (theme: "light" | "dark") => void;
   isDark: boolean;
@@ -210,6 +223,30 @@ function Header({
         >
           Identity
         </button>
+<button
+  onClick={() => setMode("chat")}
+  className={`border px-4 py-2 font-mono text-xs uppercase tracking-[0.22em] ${
+    mode === "chat"
+      ? "border-[#505050] bg-[#505050] text-white"
+      : isDark
+      ? "border-[#414141] text-[#aaa]"
+      : "border-[#aaa] text-[#555]"
+  }`}
+>
+  AI Chat
+</button>
+<button
+  onClick={() => setMode("leaderboard")}
+  className={`border px-4 py-2 font-mono text-xs uppercase tracking-[0.22em] ${
+    mode === "leaderboard"
+      ? "border-[#505050] bg-[#505050] text-white"
+      : isDark
+      ? "border-[#414141] text-[#aaa]"
+      : "border-[#aaa] text-[#555]"
+  }`}
+>
+  Leaderboard
+</button>
         <a
   href="https://evolve.normiepunk.xyz/"
   target="_blank"

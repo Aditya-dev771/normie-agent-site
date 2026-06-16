@@ -1,0 +1,150 @@
+body {
+  margin: 0;
+  background: #0b0b0f;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.page {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 40px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #191923, #121218);
+  border: 1px solid #2b2b38;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin: 0;
+}
+
+.hero p {
+  color: #b8b8c8;
+}
+
+.wallet {
+  font-size: 13px;
+  color: #8cffc1;
+  word-break: break-all;
+}
+
+.panel {
+  background: #14141c;
+  border: 1px solid #2b2b38;
+  border-radius: 20px;
+  padding: 24px;
+  margin: 24px 0;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.punk-card {
+  background: #14141c;
+  border: 1px solid #2b2b38;
+  border-radius: 24px;
+  padding: 24px;
+  text-align: center;
+}
+
+.punk-card p {
+  color: #aaa;
+}
+
+.punk-card img {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 18px;
+  border: 1px solid #333;
+  image-rendering: pixelated;
+  background: #222;
+}
+
+.keep {
+  box-shadow: 0 0 30px rgba(0, 255, 150, 0.08);
+}
+
+.burn {
+  box-shadow: 0 0 30px rgba(255, 40, 40, 0.08);
+}
+
+.empty {
+  height: 320px;
+  max-width: 320px;
+  margin: auto;
+  border-radius: 18px;
+  border: 1px dashed #444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+}
+
+input {
+  width: 90%;
+  max-width: 280px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #333;
+  background: #08080c;
+  color: white;
+  margin-bottom: 18px;
+  text-align: center;
+  font-size: 16px;
+}
+
+button {
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 24px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.danger {
+  background: #ff3131;
+  color: white;
+}
+
+.points {
+  font-size: 40px;
+  font-weight: bold;
+  color: #8cffc1;
+}
+
+.status {
+  margin-top: 24px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #08080c;
+  border: 1px solid #2b2b38;
+  color: #ffd166;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+}
