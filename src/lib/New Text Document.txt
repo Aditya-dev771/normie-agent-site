@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { getBurnLeaderboard } from "../lib/burnLeaderboard";
 
 type Props = {
   isDark: boolean;

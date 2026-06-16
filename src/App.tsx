@@ -128,7 +128,7 @@ function buildAgent(tokenId: number, metadata: AgentMetadata | null, metadataUrl
 }
 
 export default function App() {
-  const [mode, setMode] = useState<"grid" | "detail" | "chat">("detail");
+const [mode, setMode] = useState<"grid" | "detail" | "chat" | "leaderboard">("grid");
   const [input, setInput] = useState("40");
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
